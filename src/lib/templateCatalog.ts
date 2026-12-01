@@ -53,6 +53,7 @@ export const templateDefinitions: TemplateDefinition[] = [
   { id: "ats-executive", name: "ATS Executive", description: "Formal executive ATS with professional summary emphasis and references section", html: "", kind: "html", tier: "pro", page: TEMPLATE_PAGE },
   { id: "ats-minimal", name: "ATS Minimal", description: "Ultra-minimal ATS with maximum white space and restrained typography", html: "", kind: "html", tier: "pro", page: TEMPLATE_PAGE },
   { id: "ats-dark", name: "ATS Dark", description: "Dark-themed single-column ATS with teal accents and high-contrast light text", html: "", kind: "html", tier: "pro", page: TEMPLATE_PAGE },
+  { id: "ats-blue-mono", name: "ATS Blue Mono", description: "Modern single-column ATS with blue accents and monospace date metadata", html: "", kind: "html", tier: "pro", page: TEMPLATE_PAGE },
 ];
 
 export function isProTemplate(templateId: string): boolean {

@@ -93,10 +93,15 @@ export default function SkillsTab({
     );
   };
 
+  const commaSeperateedListToArray = (commaSeperateedList: string): string[] => {
+    return commaSeperateedList.split(',')
+  }
+
   const handleAddSkillToCategory = (catId: string, skillToAdd: string) => {
     if (!skillToAdd.trim()) return;
+    const skillList = skillToAdd.includes(",") ? commaSeperateedListToArray(skillToAdd) : [skillToAdd.trim()];
     updateSkillCategories(
-      skillCategories.map(cat => cat.id === catId ? { ...cat, skills: [...cat.skills, skillToAdd.trim()] } : cat)
+      skillCategories.map(cat => cat.id === catId ? { ...cat, skills: [...cat.skills, ...skillList] } : cat)
     );
   };
 
@@ -277,6 +282,7 @@ export default function SkillsTab({
                 <Input 
                   value={cat.category} 
                   onChange={(e) => handleCategoryNameChange(cat.id, e.target.value)} 
+                  placeholder="Skill Category Name..."
                   className={styles.input} 
                   style={{ width: '200px', padding: '4px 8px' }}
                 />
@@ -288,8 +294,14 @@ export default function SkillsTab({
                 </button>
               </div>
 
-              <div className={styles.skillsList} style={{ marginTop: '12px' }}>
-                {cat.skills.map(skill => (
+              <div className={styles.skillsList}>
+                {cat.skills.length === 0 && (
+                  <div className={styles.skillsEmptyState} style={{ border:'none'}}>
+                    No skills in this category. Add skills below.
+                  </div>
+                )}
+                {
+                  cat.skills.map(skill => (
                    <div 
                      key={skill} 
                      className={styles.skillTag}
