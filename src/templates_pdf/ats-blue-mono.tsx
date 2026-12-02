@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     letterSpacing: -0.2,
     color: "#111827",
+    marginBottom: 6,
   },
   jobTitle: {
     fontFamily: "Courier",
